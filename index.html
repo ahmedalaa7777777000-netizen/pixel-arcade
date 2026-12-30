@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXEL ARCADE // Local Games Hub</title>
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">■</span>
+        <h1>PIXEL ARCADE</h1>
+      </div>
+      <nav aria-label="Primary">
+        <button id="btn-hub" class="btn btn-secondary" type="button" hidden>
+          &larr; HUB
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- HUB VIEW -->
+      <section id="hub-view" aria-labelledby="hub-heading">
+        <div class="hub-intro">
+          <h2 id="hub-heading">SELECT GAME</h2>
+          <p class="muted">Offline arcade skeleton &middot; 3 classic games ready to expand</p>
+        </div>
+
+        <div id="game-list" class="game-grid" role="list"></div>
+      </section>
+
+      <!-- ACTIVE GAME VIEW -->
+      <section id="game-view" aria-labelledby="active-game-title" hidden>
+        <div class="game-header">
+          <h2 id="active-game-title">GAME</h2>
+          <div id="active-game-hud" class="hud-pill" aria-live="polite"></div>
+        </div>
+        <div id="game-stage" class="game-stage"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>OFFLINE READY &middot; NO SERVER REQUIRED</span>
+      <span>ESC = HUB</span>
+    </footer>
+  </div>
+
+  <!-- Classic scripts so index.html works directly via file:// with no server -->
+  <script src="js/games/game1.js"></script>
+  <script src="js/games/game2.js"></script>
+  <script src="js/games/game3.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
