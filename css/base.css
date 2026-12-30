@@ -1,0 +1,571 @@
+/* Base Arcade Pixel Skeleton Styles (Zero external dependencies) */
+
+:root {
+  --bg: #0f1320;
+  --panel: #181e31;
+  --panel-alt: #212942;
+  --border: #41507d;
+  --shadow: #070910;
+  --text: #f4f1de;
+  --muted: #9aa7c7;
+  --gold: #f5b700;
+  --green: #38ef7d;
+  --cyan: #24e1ff;
+  --red: #ff4d6d;
+
+  /* 4px spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  --font-pixel: "Lucida Console", "Courier New", Consolas, monospace;
+  --border-w: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
+}
+
+/* Subtle CRT scanlines overlay (non-blocking, low opacity) */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+.shell {
+  min-height: 100vh;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.brand-badge {
+  color: var(--gold);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--gold);
+}
+
+h2 {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.muted {
+  margin: var(--sp-1) 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  font-family: var(--font-pixel);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bg);
+  background: var(--gold);
+  border: var(--border-w) solid var(--shadow);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.btn:focus-visible,
+.card-action:focus-visible,
+.ttt-cell:focus-visible,
+.mem-card:focus-visible,
+.dpad-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: var(--panel-alt);
+  border-color: var(--border);
+}
+
+.btn-accent-1 {
+  background: var(--green);
+}
+
+.btn-accent-2 {
+  background: var(--cyan);
+}
+
+.btn-accent-3 {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: var(--sp-1) var(--sp-3);
+  font-size: 0.75rem;
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Main */
+#main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.hub-intro {
+  margin-bottom: var(--sp-4);
+}
+
+/* Game Hub Grid */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 720px) {
+  .game-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.game-card[data-accent="red"] {
+  border-top: 6px solid var(--red);
+}
+
+.game-card[data-accent="cyan"] {
+  border-top: 6px solid var(--cyan);
+}
+
+.game-card[data-accent="green"] {
+  border-top: 6px solid var(--green);
+}
+
+.game-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.game-slot {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.game-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+  margin: var(--sp-1) 0;
+}
+
+.game-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.game-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  border-top: 2px dashed var(--border);
+  padding-top: var(--sp-3);
+}
+
+.game-stat {
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+/* Active Game View */
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.hud-pill {
+  font-size: 0.875rem;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--panel);
+  border: 2px solid var(--border);
+  color: var(--gold);
+}
+
+.hud-pill:empty {
+  display: none;
+}
+
+.game-stage {
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.game-toolbar {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.status-banner {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.status-banner.is-win {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.status-banner.is-over {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.scoreboard {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+  text-align: center;
+}
+
+.score-box {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  padding: var(--sp-2);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.score-box strong {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* Game 1: Tic-Tac-Toe */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: 300px;
+}
+
+.ttt-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-family: var(--font-pixel);
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  background: var(--panel-alt);
+  border-color: var(--gold);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.is-x {
+  color: var(--cyan);
+}
+
+.ttt-cell.is-o {
+  color: var(--red);
+}
+
+.ttt-cell.is-win {
+  background: #173629;
+  border-color: var(--green);
+}
+
+/* Game 2: Memory Match */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: 360px;
+}
+
+.mem-card {
+  aspect-ratio: 1 / 1;
+  background: var(--panel-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 3px 3px 0 var(--shadow);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-2);
+}
+
+.mem-card:hover:not(:disabled) {
+  border-color: var(--cyan);
+}
+
+.mem-card.is-open {
+  background: var(--bg);
+  border-color: var(--cyan);
+}
+
+.mem-card.is-matched {
+  background: #132c22;
+  border-color: var(--green);
+  cursor: default;
+}
+
+.mem-card svg {
+  width: 72%;
+  height: 72%;
+  display: block;
+}
+
+.mem-back-mark {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Game 3: Snake */
+.snake-canvas-wrap {
+  width: 100%;
+  max-width: 384px;
+  border: var(--border-w) solid var(--green);
+  box-shadow: 4px 4px 0 var(--shadow);
+  background: #0a0d16;
+  line-height: 0;
+}
+
+.snake-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 48px);
+  gap: var(--sp-2);
+  justify-content: center;
+}
+
+.dpad-btn {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--panel-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+
+.dpad-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+.dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+.dpad-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+.dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.helper-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-1);
+  border-top: 2px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: var(--sp-3);
+    gap: var(--sp-4);
+  }
+  .game-stage {
+    padding: var(--sp-4) var(--sp-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
